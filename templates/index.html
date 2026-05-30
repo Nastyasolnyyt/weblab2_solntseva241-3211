@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа</title>
+</head>
+<body>
+    <h1>Данные запроса</h1>
+
+    <h2>Параметры URL:</h2>
+    <ul>
+        {% for key, value in url_params.items() %}
+            <li><strong>{{ key }}</strong>: {{ value }}</li>
+        {% else %}
+            <li>Параметров в URL пока нет. Попробуй добавить их!</li>
+        {% endfor %}
+    </ul>
+    <h2>Cookie:</h2>
+    <ul>
+        {% for key, value in cookies.items() %}
+            <li><strong>{{ key }}</strong>: {{ value }}</li>
+        {% else %}
+            <li>Кук пока нет. Но браузер скоро их создаст!</li>
+        {% endfor %}
+    </ul>
+    <h2>Заголовки запроса (Headers):</h2>
+    <ul>
+        {% for key, value in headers.items() %}
+            <li><strong>{{ key }}</strong>: {{ value }}</li>
+        {% endfor %}
+    </ul>
+    <hr>
+    <h2>Форма авторизации:</h2>
+    <form method="POST">
+        <label>Логин: <input type="text" name="login"></label><br><br>
+        <label>Пароль: <input type="password" name="password"></label><br><br>
+        <button type="submit">Войти</button>
+    </form>
+
+    {% if form_data %}
+        <h3>Данные из формы (только что отправленные):</h3>
+        <ul>
+            {% for key, value in form_data.items() %}
+                <li><strong>{{ key }}</strong>: {{ value }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
